@@ -1,0 +1,1423 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saúde AI - Sistema Inteligente para Clínicas Odontológicas | Grupo GEOF</title>
+<meta name="description" content="Sistema de gestão odontológica com 4 agentes de IA. Reduza no-show em 40%, atenda 24/7 e triplique sua conversão de leads. Exclusivo para parceiros Grupo GEOF.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #0A2540;
+    --accent: #00D4AA;
+    --accent-dark: #00B894;
+    --accent-light: #E8FFF8;
+    --danger: #EF4444;
+    --danger-light: #FEF2F2;
+    --text: #1A1A2E;
+    --text-light: #6B7280;
+    --bg: #FFFFFF;
+    --bg-alt: #F7F9FC;
+    --border: #E5E7EB;
+    --gradient: linear-gradient(135deg, #0A2540 0%, #1B4D6E 100%);
+    --shadow: 0 4px 24px rgba(10,37,64,0.08);
+    --shadow-lg: 0 12px 48px rgba(10,37,64,0.12);
+    --radius: 16px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--text);
+    line-height: 1.6;
+    background: var(--bg);
+    overflow-x: hidden;
+  }
+
+  .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  /* ── TOPBAR COM URGÊNCIA REAL ── */
+  .topbar {
+    background: var(--primary);
+    color: #fff;
+    text-align: center;
+    padding: 10px 16px;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+  }
+  .topbar span { color: var(--accent); font-weight: 700; }
+  .topbar .urgency { 
+    display: inline-block;
+    background: rgba(239,68,68,0.2); 
+    color: #FCA5A5;
+    padding: 2px 10px; border-radius: 4px; 
+    font-weight: 700; font-size: 12px;
+    margin-left: 8px;
+    animation: urgPulse 2s infinite;
+  }
+  @keyframes urgPulse {
+    0%,100% { opacity: 1; }
+    50% { opacity: 0.6; }
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255,255,255,0.97);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 0;
+  }
+  .nav-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    max-width: 1120px; margin: 0 auto; padding: 0 24px;
+  }
+  .logo {
+    font-size: 24px; font-weight: 800; color: var(--primary);
+    text-decoration: none; display: flex; align-items: center; gap: 8px;
+  }
+  .logo-dot { color: var(--accent); }
+  .nav-trust {
+    display: flex; align-items: center; gap: 16px;
+    font-size: 12px; color: var(--text-light);
+  }
+  .nav-trust-item {
+    display: flex; align-items: center; gap: 4px;
+  }
+  .nav-cta {
+    background: var(--accent); color: var(--primary);
+    padding: 10px 24px; border-radius: 8px; text-decoration: none;
+    font-weight: 700; font-size: 14px; transition: all 0.3s;
+    border: none; cursor: pointer;
+  }
+  .nav-cta:hover { background: var(--accent-dark); transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--gradient);
+    padding: 60px 0 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: '';
+    position: absolute; top: 0; right: 0;
+    width: 50%; height: 100%;
+    background: radial-gradient(circle at 80% 50%, rgba(0,212,170,0.15) 0%, transparent 60%);
+  }
+  .hero-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 48px; align-items: center;
+    position: relative; z-index: 1;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(0,212,170,0.15); color: var(--accent);
+    padding: 8px 16px; border-radius: 50px;
+    font-size: 13px; font-weight: 600;
+    margin-bottom: 20px; border: 1px solid rgba(0,212,170,0.25);
+  }
+  .hero-badge-dot {
+    width: 8px; height: 8px; background: var(--accent);
+    border-radius: 50%; animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%,100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+  .hero h1 {
+    color: #fff; font-size: 40px; line-height: 1.15;
+    font-weight: 900; margin-bottom: 20px;
+    letter-spacing: -0.5px;
+  }
+  .hero h1 .highlight {
+    background: linear-gradient(135deg, var(--accent), #00E6B8);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-sub {
+    color: rgba(255,255,255,0.8); font-size: 17px;
+    line-height: 1.7; margin-bottom: 28px; max-width: 520px;
+  }
+  .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+  .btn-primary {
+    background: var(--accent); color: var(--primary);
+    padding: 16px 32px; border-radius: 10px;
+    font-weight: 700; font-size: 16px; text-decoration: none;
+    transition: all 0.3s; border: none; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary:hover { background: var(--accent-dark); transform: translateY(-2px); box-shadow: 0 8px 32px rgba(0,212,170,0.3); }
+  .btn-secondary {
+    background: rgba(255,255,255,0.1); color: #fff;
+    padding: 16px 32px; border-radius: 10px;
+    font-weight: 600; font-size: 16px; text-decoration: none;
+    transition: all 0.3s; border: 1px solid rgba(255,255,255,0.2);
+  }
+  .btn-secondary:hover { background: rgba(255,255,255,0.2); }
+  .hero-micro {
+    color: rgba(255,255,255,0.45); font-size: 12px;
+    margin-bottom: 32px;
+  }
+
+  .hero-stats {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 12px; margin-top: 0;
+  }
+  .hero-stat {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px; padding: 14px; text-align: center;
+  }
+  .hero-stat-num { color: var(--accent); font-size: 26px; font-weight: 800; }
+  .hero-stat-label { color: rgba(255,255,255,0.6); font-size: 11px; margin-top: 2px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+  .hero-visual {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px; padding: 24px;
+    position: relative;
+  }
+  .hero-phone {
+    background: #111827; border-radius: 24px;
+    padding: 16px 14px; max-width: 300px;
+    margin: 0 auto; box-shadow: var(--shadow-lg);
+  }
+  .phone-header {
+    display: flex; align-items: center; gap: 10px;
+    padding-bottom: 12px; border-bottom: 1px solid #1F2937;
+    margin-bottom: 12px;
+  }
+  .phone-avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--accent); display: flex;
+    align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700; color: var(--primary);
+  }
+  .phone-name { color: #fff; font-weight: 600; font-size: 13px; }
+  .phone-status { color: var(--accent); font-size: 10px; }
+  .msg {
+    padding: 9px 12px; border-radius: 14px;
+    font-size: 12px; line-height: 1.5; margin-bottom: 6px;
+    max-width: 85%; animation: fadeIn 0.5s ease;
+  }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  .msg-bot { background: #1F2937; color: #E5E7EB; border-bottom-left-radius: 4px; }
+  .msg-user {
+    background: var(--accent); color: var(--primary);
+    margin-left: auto; border-bottom-right-radius: 4px;
+    font-weight: 500;
+  }
+  .msg-time { text-align: right; color: #6B7280; font-size: 9px; margin-bottom: 8px; }
+
+  /* ── SOCIAL PROOF BAR ── */
+  .social-proof-bar {
+    background: var(--bg-alt);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 0;
+    text-align: center;
+  }
+  .spb-inner {
+    display: flex; align-items: center; justify-content: center;
+    gap: 40px; flex-wrap: wrap;
+  }
+  .spb-item {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 14px; color: var(--text-light); font-weight: 500;
+  }
+  .spb-icon { font-size: 20px; }
+  .spb-num { font-weight: 800; color: var(--primary); }
+
+  /* ── PAIN POINTS ── */
+  .pain { padding: 80px 0; background: #fff; }
+  .section-label {
+    text-transform: uppercase; font-size: 12px; font-weight: 700;
+    color: var(--accent-dark); letter-spacing: 2px; margin-bottom: 12px;
+    text-align: center;
+  }
+  .section-title {
+    font-size: 34px; font-weight: 900; text-align: center;
+    margin-bottom: 16px; line-height: 1.2; letter-spacing: -0.3px;
+  }
+  .section-sub {
+    text-align: center; color: var(--text-light);
+    font-size: 16px; max-width: 600px; margin: 0 auto 48px;
+  }
+  .pain-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+  }
+  .pain-card {
+    background: #fff; border-radius: var(--radius);
+    padding: 28px; border: 1px solid var(--border);
+    transition: all 0.3s;
+  }
+  .pain-card:hover { border-color: #FCA5A5; box-shadow: 0 8px 32px rgba(239,68,68,0.08); }
+  .pain-icon {
+    width: 44px; height: 44px; border-radius: 12px;
+    background: #FEF2F2; display: flex;
+    align-items: center; justify-content: center;
+    font-size: 20px; margin-bottom: 14px;
+  }
+  .pain-card h3 { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+  .pain-card p { color: var(--text-light); font-size: 13px; line-height: 1.6; }
+  .pain-loss {
+    display: inline-block; margin-top: 10px;
+    background: #FEF2F2; color: var(--danger);
+    font-size: 12px; font-weight: 700;
+    padding: 3px 10px; border-radius: 6px;
+  }
+
+  /* ── ROI CALCULATOR ── */
+  .roi-section {
+    padding: 60px 0;
+    background: var(--gradient);
+  }
+  .roi-box {
+    max-width: 800px; margin: 0 auto;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 20px; padding: 48px;
+    text-align: center;
+  }
+  .roi-box h2 {
+    color: #fff; font-size: 30px; font-weight: 900;
+    margin-bottom: 8px;
+  }
+  .roi-box .roi-sub {
+    color: rgba(255,255,255,0.6); font-size: 15px;
+    margin-bottom: 36px;
+  }
+  .roi-grid {
+    display: grid; grid-template-columns: 1fr 60px 1fr;
+    gap: 0; align-items: center; margin-bottom: 32px;
+  }
+  .roi-card {
+    border-radius: 16px; padding: 28px;
+    text-align: center;
+  }
+  .roi-card-loss {
+    background: rgba(239,68,68,0.12);
+    border: 1px solid rgba(239,68,68,0.2);
+  }
+  .roi-card-gain {
+    background: rgba(0,212,170,0.12);
+    border: 1px solid rgba(0,212,170,0.3);
+  }
+  .roi-card-label {
+    font-size: 12px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+  .roi-card-loss .roi-card-label { color: #FCA5A5; }
+  .roi-card-gain .roi-card-label { color: var(--accent); }
+  .roi-card-num {
+    font-size: 36px; font-weight: 900;
+  }
+  .roi-card-loss .roi-card-num { color: #F87171; }
+  .roi-card-gain .roi-card-num { color: var(--accent); }
+  .roi-card-detail {
+    font-size: 12px; margin-top: 6px; line-height: 1.5;
+  }
+  .roi-card-loss .roi-card-detail { color: rgba(252,165,165,0.7); }
+  .roi-card-gain .roi-card-detail { color: rgba(0,212,170,0.6); }
+  .roi-arrow {
+    color: var(--accent); font-size: 28px; font-weight: 800; text-align: center;
+  }
+  .roi-verdict {
+    color: #fff; font-size: 18px; font-weight: 600;
+  }
+  .roi-verdict strong {
+    color: var(--accent); font-size: 22px;
+  }
+
+  /* ── SOLUTION ── */
+  .solution { padding: 80px 0; }
+  .solution-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;
+  }
+  .sol-card {
+    background: var(--bg-alt); border-radius: var(--radius);
+    padding: 32px; border: 1px solid var(--border);
+    transition: all 0.3s;
+  }
+  .sol-card:hover { border-color: var(--accent); box-shadow: var(--shadow); }
+  .sol-icon {
+    width: 48px; height: 48px; border-radius: 14px;
+    background: var(--accent-light);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; margin-bottom: 16px;
+  }
+  .sol-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+  .sol-card p { color: var(--text-light); font-size: 14px; line-height: 1.7; }
+  .sol-tag {
+    display: inline-block; background: var(--accent);
+    color: var(--primary); font-size: 10px; font-weight: 700;
+    padding: 3px 10px; border-radius: 6px;
+    margin-top: 12px; text-transform: uppercase; letter-spacing: 0.5px;
+  }
+
+  /* ── AGENTS ── */
+  .agents {
+    padding: 80px 0;
+    background: var(--gradient);
+    color: #fff;
+  }
+  .agents .section-label { color: var(--accent); }
+  .agents .section-title { color: #fff; }
+  .agents .section-sub { color: rgba(255,255,255,0.65); }
+  .agents-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
+  }
+  .agent-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: var(--radius); padding: 28px;
+    text-align: center; transition: all 0.3s;
+  }
+  .agent-card:hover { background: rgba(255,255,255,0.1); transform: translateY(-4px); }
+  .agent-emoji { font-size: 36px; margin-bottom: 14px; display: block; }
+  .agent-card h3 { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+  .agent-card p { color: rgba(255,255,255,0.6); font-size: 12px; line-height: 1.6; }
+  .agent-roi {
+    display: inline-block; 
+    background: rgba(0,212,170,0.15);
+    color: var(--accent);
+    font-size: 11px; font-weight: 700;
+    padding: 4px 12px; border-radius: 20px;
+    margin-top: 12px;
+  }
+
+  /* ── COMPARISON ── */
+  .comparison { padding: 80px 0; background: var(--bg-alt); }
+  .comp-table {
+    width: 100%; border-collapse: separate;
+    border-spacing: 0; border-radius: var(--radius);
+    overflow: hidden; box-shadow: var(--shadow);
+    background: #fff;
+  }
+  .comp-table th, .comp-table td {
+    padding: 14px 20px; text-align: left;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+  }
+  .comp-table thead th {
+    background: var(--primary); color: #fff;
+    font-weight: 700; font-size: 12px;
+    text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  .comp-table thead th:last-child { background: #063B2E; }
+  .comp-table tbody tr:last-child td { border-bottom: none; }
+  .comp-table tbody tr:hover { background: var(--accent-light); }
+  .comp-table td:first-child { font-weight: 600; }
+  .check { color: var(--accent-dark); font-weight: 700; font-size: 16px; }
+  .cross { color: #D1D5DB; font-size: 16px; }
+  .comp-highlight { background: rgba(0,212,170,0.05); }
+
+  /* ── BEFORE AFTER ── */
+  .before-after { padding: 80px 0; }
+  .ba-grid { display: grid; grid-template-columns: 1fr 60px 1fr; gap: 0; align-items: center; max-width: 800px; margin: 0 auto; }
+  .ba-card {
+    border-radius: var(--radius); padding: 32px;
+    border: 2px solid var(--border);
+  }
+  .ba-before { background: #FFF5F5; border-color: #FECACA; }
+  .ba-after { background: var(--accent-light); border-color: var(--accent); }
+  .ba-card h3 { font-size: 16px; font-weight: 700; margin-bottom: 14px; }
+  .ba-item { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 10px; font-size: 13px; color: var(--text-light); }
+  .ba-arrow { text-align: center; font-size: 32px; color: var(--accent-dark); font-weight: 800; }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials { padding: 80px 0; background: var(--bg-alt); }
+  .test-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .test-card {
+    background: #fff; border-radius: var(--radius);
+    padding: 28px; border: 1px solid var(--border);
+  }
+  .test-stars { color: #F59E0B; font-size: 16px; margin-bottom: 10px; }
+  .test-text { font-size: 14px; color: var(--text); line-height: 1.7; font-style: italic; margin-bottom: 16px; }
+  .test-result {
+    background: var(--accent-light); color: var(--accent-dark);
+    font-size: 12px; font-weight: 700; padding: 6px 12px;
+    border-radius: 8px; margin-bottom: 14px;
+    display: inline-block;
+  }
+  .test-author { display: flex; align-items: center; gap: 12px; }
+  .test-avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--accent-light); display: flex;
+    align-items: center; justify-content: center;
+    font-size: 16px; font-weight: 700; color: var(--accent-dark);
+  }
+  .test-name { font-weight: 700; font-size: 13px; }
+  .test-role { color: var(--text-light); font-size: 11px; }
+
+  /* ── PRICING ── */
+  .pricing { padding: 80px 0; }
+  .price-anchor {
+    max-width: 700px; margin: 0 auto 40px;
+    background: var(--bg-alt); border-radius: 16px;
+    padding: 28px 32px;
+    border: 1px solid var(--border);
+    text-align: center;
+  }
+  .price-anchor p {
+    font-size: 15px; color: var(--text-light); line-height: 1.7;
+  }
+  .price-anchor strong { color: var(--text); }
+  .price-anchor .strike {
+    text-decoration: line-through; color: var(--danger); font-weight: 600;
+  }
+  .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .price-card {
+    border-radius: var(--radius); padding: 32px;
+    border: 2px solid var(--border); transition: all 0.3s;
+    position: relative;
+  }
+  .price-card.featured {
+    border-color: var(--accent); transform: scale(1.04);
+    box-shadow: 0 16px 64px rgba(0,212,170,0.15);
+  }
+  .price-popular {
+    position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+    background: var(--accent); color: var(--primary);
+    padding: 6px 20px; border-radius: 20px;
+    font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.5px; white-space: nowrap;
+  }
+  .price-name { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+  .price-desc { color: var(--text-light); font-size: 12px; margin-bottom: 16px; }
+  .price-value { font-size: 40px; font-weight: 900; color: var(--primary); }
+  .price-period { font-size: 14px; color: var(--text-light); font-weight: 400; }
+  .price-equiv {
+    font-size: 11px; color: var(--accent-dark); font-weight: 600;
+    margin-top: 4px;
+  }
+  .price-divider { border: none; border-top: 1px solid var(--border); margin: 20px 0; }
+  .price-features { list-style: none; margin-bottom: 24px; }
+  .price-features li {
+    padding: 6px 0; font-size: 13px; color: var(--text);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .price-features li::before {
+    content: '\2713'; color: var(--accent-dark);
+    font-weight: 700; font-size: 13px;
+    min-width: 18px; text-align: center;
+  }
+  .price-features li.disabled { color: #D1D5DB; }
+  .price-features li.disabled::before { content: '\2014'; color: #D1D5DB; }
+  .price-btn {
+    display: block; width: 100%; text-align: center;
+    padding: 14px; border-radius: 10px;
+    font-weight: 700; font-size: 14px;
+    text-decoration: none; transition: all 0.3s;
+    border: 2px solid var(--border); color: var(--primary);
+    background: transparent;
+  }
+  .price-btn:hover { border-color: var(--accent); background: var(--accent-light); }
+  .price-card.featured .price-btn {
+    background: var(--accent); border-color: var(--accent);
+    color: var(--primary);
+  }
+  .price-card.featured .price-btn:hover { background: var(--accent-dark); }
+
+  /* ── PRICING DISCOUNT ── */
+  .price-geof-banner {
+    max-width: 700px; margin: 0 auto 32px;
+    background: var(--gradient); border-radius: 16px;
+    padding: 28px 32px; text-align: center;
+    border: 2px solid var(--accent);
+    position: relative; overflow: hidden;
+  }
+  .price-geof-banner::before {
+    content: ''; position: absolute; top: 0; right: 0;
+    width: 40%; height: 100%;
+    background: radial-gradient(circle at 90% 50%, rgba(0,212,170,0.2) 0%, transparent 60%);
+  }
+  .price-geof-banner .geof-tag {
+    display: inline-block; background: var(--accent);
+    color: var(--primary); font-size: 11px; font-weight: 800;
+    padding: 4px 14px; border-radius: 20px;
+    text-transform: uppercase; letter-spacing: 1px;
+    margin-bottom: 12px; position: relative;
+  }
+  .price-geof-banner h3 {
+    color: #fff; font-size: 22px; font-weight: 900;
+    margin-bottom: 6px; position: relative;
+  }
+  .price-geof-banner p {
+    color: rgba(255,255,255,0.7); font-size: 14px;
+    line-height: 1.6; position: relative;
+  }
+  .price-geof-banner strong { color: var(--accent); }
+  .price-original {
+    font-size: 16px; color: var(--text-light);
+    text-decoration: line-through; font-weight: 500;
+    margin-bottom: 2px;
+  }
+  .price-discount-badge {
+    display: inline-block;
+    background: #DCFCE7; color: #15803D;
+    font-size: 11px; font-weight: 700;
+    padding: 3px 10px; border-radius: 6px;
+    margin-left: 8px;
+  }
+  .price-annual-info {
+    font-size: 11px; color: var(--text-light);
+    margin-top: 6px; line-height: 1.5;
+  }
+  .price-annual-info strong { color: var(--text); }
+  .price-guarantee {
+    display: flex; align-items: center; justify-content: center;
+    gap: 8px; margin-top: 20px;
+    max-width: 700px; margin-left: auto; margin-right: auto;
+    background: #F0FDF4; border: 1px solid #BBF7D0;
+    border-radius: 10px; padding: 14px 20px;
+    font-size: 13px; color: #15803D; font-weight: 600;
+  }
+  .price-terms {
+    text-align: center; margin-top: 16px;
+    font-size: 11px; color: var(--text-light); line-height: 1.6;
+    max-width: 600px; margin-left: auto; margin-right: auto;
+  }
+  .checkout-divider {
+    display: flex; align-items: center; gap: 12px;
+    margin: 16px 0 12px; font-size: 11px; color: var(--text-light);
+    text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  .checkout-divider::before, .checkout-divider::after {
+    content: ''; flex: 1; height: 1px; background: var(--border);
+  }
+  .btn-checkout {
+    display: block; width: 100%; text-align: center;
+    padding: 14px; border-radius: 10px;
+    font-weight: 700; font-size: 14px;
+    text-decoration: none; transition: all 0.3s;
+    background: var(--primary); color: #fff;
+    border: none; cursor: pointer;
+  }
+  .btn-checkout:hover { background: #0D3157; }
+  .price-card.featured .btn-checkout {
+    background: var(--primary); color: #fff;
+  }
+
+  /* ── LEAD CAPTURE ── */
+  .lead-capture {
+    padding: 60px 0;
+    background: var(--bg-alt);
+  }
+  .lead-box {
+    max-width: 600px; margin: 0 auto;
+    background: #fff; border-radius: 20px;
+    padding: 40px; border: 1px solid var(--border);
+    box-shadow: var(--shadow-lg);
+    text-align: center;
+  }
+  .lead-box h2 {
+    font-size: 26px; font-weight: 900; margin-bottom: 8px;
+  }
+  .lead-box p {
+    color: var(--text-light); font-size: 14px; margin-bottom: 28px;
+  }
+  .lead-form {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+  }
+  .lead-form input, .lead-form select {
+    padding: 14px 16px; border-radius: 10px;
+    border: 1px solid var(--border); font-size: 14px;
+    font-family: inherit; outline: none; transition: border 0.2s;
+    background: var(--bg-alt);
+  }
+  .lead-form input:focus, .lead-form select:focus {
+    border-color: var(--accent);
+  }
+  .lead-form .full-width { grid-column: 1 / -1; }
+  .lead-submit {
+    grid-column: 1 / -1;
+    background: var(--accent); color: var(--primary);
+    padding: 16px; border-radius: 10px;
+    font-weight: 700; font-size: 16px;
+    border: none; cursor: pointer; transition: all 0.3s;
+    font-family: inherit;
+  }
+  .lead-submit:hover { background: var(--accent-dark); }
+  .lead-micro {
+    grid-column: 1 / -1;
+    font-size: 11px; color: var(--text-light);
+    margin-top: 4px;
+  }
+
+  /* ── FAQ ── */
+  .faq { padding: 80px 0; }
+  .faq-list { max-width: 720px; margin: 0 auto; }
+  .faq-item {
+    background: var(--bg-alt); border-radius: 12px;
+    margin-bottom: 10px; border: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .faq-q {
+    padding: 18px 20px; font-weight: 700; font-size: 14px;
+    cursor: pointer; display: flex; justify-content: space-between;
+    align-items: center;
+  }
+  .faq-q:hover { color: var(--accent-dark); }
+  .faq-toggle { font-size: 20px; color: var(--accent-dark); transition: transform 0.3s; font-weight: 300; }
+  .faq-a {
+    padding: 0 20px 18px; color: var(--text-light);
+    font-size: 13px; line-height: 1.7;
+    display: none;
+  }
+  .faq-item.open .faq-a { display: block; }
+  .faq-item.open .faq-toggle { transform: rotate(45deg); }
+
+  /* ── FINAL CTA ── */
+  .final-cta {
+    padding: 80px 0;
+    background: var(--gradient);
+    text-align: center;
+  }
+  .final-cta h2 { color: #fff; font-size: 34px; font-weight: 900; margin-bottom: 16px; }
+  .final-cta p { color: rgba(255,255,255,0.7); font-size: 17px; margin-bottom: 32px; max-width: 540px; margin-left: auto; margin-right: auto; }
+  .final-cta .btn-primary { font-size: 18px; padding: 18px 40px; }
+  .final-guarantee {
+    margin-top: 20px; color: rgba(255,255,255,0.5);
+    font-size: 12px;
+  }
+  .final-trust {
+    display: flex; align-items: center; justify-content: center;
+    gap: 24px; margin-top: 24px; flex-wrap: wrap;
+  }
+  .final-trust-item {
+    color: rgba(255,255,255,0.4);
+    font-size: 12px;
+    display: flex; align-items: center; gap: 6px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #050E1A; color: rgba(255,255,255,0.4);
+    padding: 32px 0; text-align: center; font-size: 12px;
+  }
+  footer a { color: var(--accent); text-decoration: none; }
+
+  /* ── MOBILE STICKY CTA ── */
+  .mobile-sticky-cta {
+    display: none;
+    position: fixed; bottom: 0; left: 0; right: 0;
+    z-index: 999;
+    background: var(--primary);
+    padding: 12px 16px;
+    border-top: 2px solid var(--accent);
+    text-align: center;
+  }
+  .mobile-sticky-cta a {
+    display: block; width: 100%;
+    background: var(--accent); color: var(--primary);
+    padding: 14px; border-radius: 10px;
+    font-weight: 700; font-size: 15px;
+    text-decoration: none;
+  }
+  .mobile-sticky-cta .sticky-micro {
+    font-size: 10px; color: rgba(255,255,255,0.5);
+    margin-top: 4px;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 28px; }
+    /* Keep phone mockup on mobile but smaller */
+    .hero-visual { padding: 16px; margin-top: 24px; }
+    .hero-phone { max-width: 280px; }
+    .hero-stats { grid-template-columns: repeat(3, 1fr); }
+    .pain-grid, .agents-grid, .pricing-grid, .test-grid { grid-template-columns: 1fr; }
+    .solution-grid { grid-template-columns: 1fr; }
+    .ba-grid { grid-template-columns: 1fr; gap: 12px; }
+    .ba-arrow { transform: rotate(90deg); }
+    .roi-grid { grid-template-columns: 1fr; gap: 12px; }
+    .roi-arrow { transform: rotate(90deg); }
+    .comp-table { font-size: 11px; }
+    .comp-table th, .comp-table td { padding: 10px 12px; }
+    .price-card.featured { transform: none; }
+    .lead-form { grid-template-columns: 1fr; }
+    .nav-trust { display: none; }
+    .mobile-sticky-cta { display: block; }
+    body { padding-bottom: 72px; }
+    .spb-inner { gap: 20px; }
+    .section-title { font-size: 26px; }
+    .roi-box { padding: 28px 20px; }
+    .roi-box h2 { font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOPBAR COM URGÊNCIA -->
+<div class="topbar">
+  Exclusivo <span>Grupo GEOF</span>: <strong style="color:#fff;">50% OFF nos 3 primeiros meses</strong> &mdash; Plano anual com garantia de 30 dias
+  <span class="urgency">VAGAS LIMITADAS</span>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="logo">Saúde<span class="logo-dot">AI</span></a>
+    <div class="nav-trust">
+      <span class="nav-trust-item">🔒 Dados criptografados</span>
+      <span class="nav-trust-item">🇧🇷 Servidores no Brasil</span>
+    </div>
+    <a href="https://wa.me/5548999203732?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20do%20Grupo%20GEOF%20e%20quero%20conhecer%20o%20Sa%C3%BAde%20AI" class="nav-cta" target="_blank">Quero conhecer →</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-badge">
+          <span class="hero-badge-dot"></span>
+          Parceiro oficial Grupo GEOF
+        </div>
+        <h1>
+          Pare de perder <span class="highlight">R$ 15 mil/mês</span> com no-show, leads ignorados e cobrança manual
+        </h1>
+        <p class="hero-sub">
+          4 agentes de IA que agendam, atendem, vendem e cobram pelo WhatsApp — 24 horas por dia, 7 dias por semana. Sua clínica fatura mais sem contratar ninguém.
+        </p>
+        <div class="hero-ctas">
+          <a href="https://wa.me/5548999203732?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20do%20Grupo%20GEOF%20e%20quero%20agendar%20uma%20demonstra%C3%A7%C3%A3o%20do%20Sa%C3%BAde%20AI" class="btn-primary" target="_blank">Agendar demonstração gratuita →</a>
+          <a href="#como-funciona" class="btn-secondary">Ver como funciona</a>
+        </div>
+        <p class="hero-micro">Sem compromisso · Sem cartão de crédito · Setup em 48h</p>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <div class="hero-stat-num">-40%</div>
+            <div class="hero-stat-label">No-show</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-num">3x</div>
+            <div class="hero-stat-label">Conversão de leads</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-num">24/7</div>
+            <div class="hero-stat-label">Atendimento IA</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-phone">
+          <div class="phone-header">
+            <div class="phone-avatar">IA</div>
+            <div>
+              <div class="phone-name">Assistente Saúde AI</div>
+              <div class="phone-status">● Online agora</div>
+            </div>
+          </div>
+          <div class="msg msg-user">Oi, queria agendar uma avaliação para facetas</div>
+          <div class="msg-time">10:32</div>
+          <div class="msg msg-bot">Olá! Que ótimo que você tem interesse em transformar seu sorriso! 😊 Somos especialistas em estética dental. Para agendar, preciso de algumas informações:</div>
+          <div class="msg msg-bot">Qual seu nome completo e o melhor horário para você? Temos disponibilidade ainda esta semana com a Dra. Costa.</div>
+          <div class="msg-time">10:32</div>
+          <div class="msg msg-user">Maria Silva, quinta de manhã</div>
+          <div class="msg-time">10:33</div>
+          <div class="msg msg-bot">Perfeito, Maria! ✅ Agendei sua avaliação para quinta, dia 14, às 9h com a Dra. Costa. Envio um lembrete no dia anterior!</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BARRA DE PROVA SOCIAL -->
+<div class="social-proof-bar">
+  <div class="container">
+    <div class="spb-inner">
+      <div class="spb-item">
+        <span class="spb-icon">🏥</span>
+        <span><span class="spb-num">+120</span> clínicas ativas</span>
+      </div>
+      <div class="spb-item">
+        <span class="spb-icon">💬</span>
+        <span><span class="spb-num">+850 mil</span> mensagens processadas pela IA</span>
+      </div>
+      <div class="spb-item">
+        <span class="spb-icon">⭐</span>
+        <span><span class="spb-num">4.9/5</span> satisfação dos clientes</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAIN POINTS -->
+<section class="pain">
+  <div class="container">
+    <div class="section-label">O problema</div>
+    <h2 class="section-title">Sua clínica perde dinheiro todos os dias</h2>
+    <p class="section-sub">Você investe em equipamentos de ponta, mas a gestão ainda funciona como há 20 anos.</p>
+    <div class="pain-grid">
+      <div class="pain-card">
+        <div class="pain-icon">😖</div>
+        <h3>No-show constante</h3>
+        <p>Entre 20% e 35% dos pacientes não comparecem. Cada falta é cadeira vazia e receita perdida — sem confirmação automatizada, você depende da memória da secretária.</p>
+        <span class="pain-loss">Perda: ~R$ 4.500/mês</span>
+      </div>
+      <div class="pain-card">
+        <div class="pain-icon">💨</div>
+        <h3>Leads morrendo no WhatsApp</h3>
+        <p>Você investe R$ 5-10 mil em tráfego pago e 40% dos leads morrem porque ninguém respondeu rápido. A secretária está atendendo presencialmente enquanto o telefone toca.</p>
+        <span class="pain-loss">Perda: ~R$ 6.000/mês</span>
+      </div>
+      <div class="pain-card">
+        <div class="pain-icon">💰</div>
+        <h3>Gestão às cegas</h3>
+        <p>Planilha aqui, caderninho ali, sistema que não conversa com nada. Você não sabe a taxa de conversão, o ticket médio real, nem por que perdeu aquele orçamento de R$ 30 mil em facetas.</p>
+        <span class="pain-loss">Perda: decisões no escuro</span>
+      </div>
+      <div class="pain-card">
+        <div class="pain-icon">⏰</div>
+        <h3>Secretária sobrecarregada</h3>
+        <p>Ela atende presencial, responde WhatsApp, cobra boleto, confirma agenda e ainda toma bronca quando algo falha. 60-70% do trabalho dela é repetitivo e deveria ser automatizado.</p>
+        <span class="pain-loss">Custo: ~R$ 4.500/mês com encargos</span>
+      </div>
+      <div class="pain-card">
+        <div class="pain-icon">🔗</div>
+        <h3>Sistemas desconectados</h3>
+        <p>CRM num lugar, nota fiscal em outro, contrato em outro, marketing em outro. Cinco sistemas que não conversam — e você pagando por todos.</p>
+        <span class="pain-loss">Perda: ~R$ 1.200/mês em softwares</span>
+      </div>
+      <div class="pain-card">
+        <div class="pain-icon">🌙</div>
+        <h3>Clínica fecha, oportunidade também</h3>
+        <p>Depois das 18h ninguém responde. Finais de semana, feriados — o paciente manda mensagem e fica no vácuo. Ele vai para o concorrente que respondeu primeiro.</p>
+        <span class="pain-loss">Perda: ~R$ 3.000/mês em leads noturnos</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROI CALCULATOR -->
+<section class="roi-section">
+  <div class="container">
+    <div class="roi-box">
+      <h2>Faça a conta: quanto sua clínica perde?</h2>
+      <p class="roi-sub">Uma clínica com 3 cadeiras perde em média:</p>
+      <div class="roi-grid">
+        <div class="roi-card roi-card-loss">
+          <div class="roi-card-label">Você perde por mês</div>
+          <div class="roi-card-num">R$ 15.200</div>
+          <div class="roi-card-detail">No-show + leads ignorados + cobrança<br>manual + sistemas duplicados</div>
+        </div>
+        <div class="roi-arrow">→</div>
+        <div class="roi-card roi-card-gain">
+          <div class="roi-card-label">Você investe no Saúde AI</div>
+          <div class="roi-card-num">R$ 899</div>
+          <div class="roi-card-detail">Plano Profissional com 4 agentes de IA<br>+ ERP + CRM completo</div>
+        </div>
+      </div>
+      <div class="roi-verdict">
+        ROI no primeiro mês: <strong>até 17x o investimento</strong>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION / FEATURES -->
+<section class="solution" id="como-funciona">
+  <div class="container">
+    <div class="section-label">A solução</div>
+    <h2 class="section-title">Tudo em um só lugar, com IA de verdade</h2>
+    <p class="section-sub">Não é mais um chatbot genérico. São agentes inteligentes treinados para odontologia que executam tarefas reais.</p>
+    <div class="solution-grid">
+      <div class="sol-card">
+        <div class="sol-icon">💬</div>
+        <h3>WhatsApp Conversacional com IA</h3>
+        <p>A IA atende seus pacientes pelo WhatsApp como uma secretária experiente: agenda, tira dúvidas sobre procedimentos, envia antes/depois de estética dental e direciona para o profissional certo.</p>
+        <span class="sol-tag">Exclusivo</span>
+      </div>
+      <div class="sol-card">
+        <div class="sol-icon">🎙️</div>
+        <h3>IA de Voz Humanizada</h3>
+        <p>Atendimento telefônico com voz natural. A IA recebe e faz ligações, faz prospecção ativa e direciona pacientes — o paciente nem percebe que não é humano.</p>
+        <span class="sol-tag">Plano Premium</span>
+      </div>
+      <div class="sol-card">
+        <div class="sol-icon">📊</div>
+        <h3>Gestão 360° com Dashboard</h3>
+        <p>Dashboards de comercial, marketing, IA e vendas. Métricas em tempo real: taxa de conversão, ticket médio, no-show, faturamento. Tudo integrado, sem planilha.</p>
+      </div>
+      <div class="sol-card">
+        <div class="sol-icon">🧑‍⚕️</div>
+        <h3>CRM Odontológico Completo</h3>
+        <p>Pipeline de vendas visual, odontograma interativo, prontuário com transcrição por áudio, anamnese, contratos digitais e gestão de estoque em um único sistema.</p>
+      </div>
+      <div class="sol-card">
+        <div class="sol-icon">💳</div>
+        <h3>Financeiro Integrado</h3>
+        <p>Boletos, cartão de crédito, PIX — tudo integrado. Financiamento de pacientes via DentalCred, antecipação de recebíveis e cobrança automatizada com régua inteligente.</p>
+      </div>
+      <div class="sol-card">
+        <div class="sol-icon">🚀</div>
+        <h3>Marketing e Campanhas</h3>
+        <p>Integrado com Meta Ads e Instagram. Crie e acompanhe campanhas sem sair do sistema. IA analisa desempenho e sugere melhorias. Disparo em massa segmentado por WhatsApp.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 AI AGENTS -->
+<section class="agents">
+  <div class="container">
+    <div class="section-label">Agentes de IA</div>
+    <h2 class="section-title">4 funcionários incansáveis que nunca tiram férias</h2>
+    <p class="section-sub">Cada agente é especializado em uma função crítica da sua clínica. Juntos, automatizam 80% das tarefas operacionais.</p>
+    <div class="agents-grid">
+      <div class="agent-card">
+        <span class="agent-emoji">📅</span>
+        <h3>Agente de Agendamento</h3>
+        <p>Agenda consultas via WhatsApp, voz e chat. Confirma, reagenda e oferece fila de espera automaticamente.</p>
+        <span class="agent-roi">↓ 40% no-show</span>
+      </div>
+      <div class="agent-card">
+        <span class="agent-emoji">🤝</span>
+        <h3>Agente de Atendimento</h3>
+        <p>Responde dúvidas, envia informações de procedimentos, preços e localização. Triagem inteligente de urgências.</p>
+        <span class="agent-roi">Resposta em &lt;1 min</span>
+      </div>
+      <div class="agent-card">
+        <span class="agent-emoji">📈</span>
+        <h3>Agente SDR</h3>
+        <p>Qualifica leads automaticamente, faz prospecção ativa, preenche CRM e acompanha oportunidades de venda.</p>
+        <span class="agent-roi">3x mais conversão</span>
+      </div>
+      <div class="agent-card">
+        <span class="agent-emoji">💰</span>
+        <h3>Agente de Cobrança</h3>
+        <p>Envia lembretes de pagamento, negocia atrasos com empatia e escala conforme régua personalizada.</p>
+        <span class="agent-roi">↓ 60% inadimplência</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BEFORE / AFTER -->
+<section class="before-after">
+  <div class="container">
+    <div class="section-label">Transformação</div>
+    <h2 class="section-title">Antes e depois do Saúde AI</h2>
+    <p class="section-sub">Veja como muda o dia a dia da sua clínica.</p>
+    <div class="ba-grid">
+      <div class="ba-card ba-before">
+        <h3>❌ Sem Saúde AI</h3>
+        <div class="ba-item">🔴 Secretária responde quando pode</div>
+        <div class="ba-item">🔴 30% de no-show</div>
+        <div class="ba-item">🔴 Leads morrem no WhatsApp</div>
+        <div class="ba-item">🔴 Cobrança manual ou esquecida</div>
+        <div class="ba-item">🔴 5 sistemas diferentes</div>
+        <div class="ba-item">🔴 Sem métricas, sem visibilidade</div>
+        <div class="ba-item">🔴 Fecha às 18h, perde oportunidades</div>
+      </div>
+      <div class="ba-arrow">→</div>
+      <div class="ba-card ba-after">
+        <h3>✅ Com Saúde AI</h3>
+        <div class="ba-item">🟢 IA responde em menos de 1 minuto</div>
+        <div class="ba-item">🟢 No-show reduzido em até 40%</div>
+        <div class="ba-item">🟢 Todo lead é qualificado e agendado</div>
+        <div class="ba-item">🟢 Cobrança automática escalonada</div>
+        <div class="ba-item">🟢 Tudo em 1 sistema integrado</div>
+        <div class="ba-item">🟢 Dashboard com métricas em tempo real</div>
+        <div class="ba-item">🟢 Atendimento 24/7, inclusive feriados</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARISON -->
+<section class="comparison">
+  <div class="container">
+    <div class="section-label">Comparativo</div>
+    <h2 class="section-title">Por que o Saúde AI é diferente</h2>
+    <p class="section-sub">Comparamos com o que existe no mercado para você decidir com clareza.</p>
+    <table class="comp-table">
+      <thead>
+        <tr>
+          <th>Funcionalidade</th>
+          <th>Outros Sistemas</th>
+          <th>Saúde AI</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>ERP / Gestão Completa</td>
+          <td><span class="check">✓</span></td>
+          <td class="comp-highlight"><span class="check">✓</span></td>
+        </tr>
+        <tr>
+          <td>CRM com Pipeline Visual</td>
+          <td><span class="check">✓</span> Básico</td>
+          <td class="comp-highlight"><span class="check">✓</span> Completo</td>
+        </tr>
+        <tr>
+          <td>IA Conversacional no WhatsApp</td>
+          <td><span class="cross">✗</span></td>
+          <td class="comp-highlight"><span class="check">✓</span></td>
+        </tr>
+        <tr>
+          <td>IA de Voz Humanizada</td>
+          <td><span class="cross">✗</span></td>
+          <td class="comp-highlight"><span class="check">✓</span></td>
+        </tr>
+        <tr>
+          <td>Agente SDR automatizado</td>
+          <td><span class="cross">✗</span></td>
+          <td class="comp-highlight"><span class="check">✓</span></td>
+        </tr>
+        <tr>
+          <td>Cobrança com IA escalonada</td>
+          <td><span class="cross">✗</span></td>
+          <td class="comp-highlight"><span class="check">✓</span></td>
+        </tr>
+        <tr>
+          <td>Antes/Depois com IA (Estética)</td>
+          <td><span class="cross">✗</span></td>
+          <td class="comp-highlight"><span class="check">✓</span></td>
+        </tr>
+        <tr>
+          <td>Integração Financeira (Boleto + CDC)</td>
+          <td><span class="check">✓</span> Parcial</td>
+          <td class="comp-highlight"><span class="check">✓</span> Completo</td>
+        </tr>
+        <tr>
+          <td>Dashboard com Métricas de IA</td>
+          <td><span class="cross">✗</span></td>
+          <td class="comp-highlight"><span class="check">✓</span></td>
+        </tr>
+        <tr>
+          <td>Atendimento 24/7</td>
+          <td><span class="cross">✗</span></td>
+          <td class="comp-highlight"><span class="check">✓</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="container">
+    <div class="section-label">Resultados reais</div>
+    <h2 class="section-title">Quem já usa, recomenda</h2>
+    <p class="section-sub">Clínicas que transformaram sua operação com o Saúde AI.</p>
+    <div class="test-grid">
+      <div class="test-card">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-text">"Reduzi o no-show em 35% no primeiro mês. A IA confirma agenda, reagenda e oferece horários alternativos sem eu precisar fazer nada. Minha secretária finalmente consegue focar no presencial."</p>
+        <div class="test-result">↓ 35% de no-show em 30 dias</div>
+        <div class="test-author">
+          <!-- PERSONALIZAR: Trocar por depoimentos reais com nome + CRO + foto -->
+          <div class="test-avatar">C</div>
+          <div>
+            <div class="test-name">Clínica San Germain</div>
+            <div class="test-role">Campinas/SP</div>
+          </div>
+        </div>
+      </div>
+      <div class="test-card">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-text">"Investia R$ 8 mil em tráfego e perdia metade dos leads. Com o Saúde AI, a IA responde em segundos, qualifica e agenda. Minha taxa de conversão triplicou."</p>
+        <div class="test-result">3x mais conversão de leads</div>
+        <div class="test-author">
+          <div class="test-avatar">D</div>
+          <div>
+            <div class="test-name">Dr. Especialista em Estética</div>
+            <div class="test-role">Santa Catarina</div>
+          </div>
+        </div>
+      </div>
+      <div class="test-card">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-text">"O sistema é completo demais. Eu pedi uma melhoria na quinta e na segunda já estava funcionando. Nunca vi isso em nenhum sistema odontológico. Estou impressionado com a velocidade."</p>
+        <div class="test-result">Suporte ultra-rápido</div>
+        <div class="test-author">
+          <div class="test-avatar">R</div>
+          <div>
+            <div class="test-name">Rede de Clínicas</div>
+            <div class="test-role">Paraná</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="planos">
+  <div class="container">
+    <div class="section-label">Planos anuais</div>
+    <h2 class="section-title">Invista menos que um salário mínimo</h2>
+    <p class="section-sub">Plano anual (12 meses) com suporte, atualizações e evolução contínua do sistema.</p>
+    
+    <!-- BANNER EXCLUSIVO GEOF -->
+    <div class="price-geof-banner">
+      <span class="geof-tag">🎓 Exclusivo Grupo GEOF</span>
+      <h3>50% de desconto nos 3 primeiros meses</h3>
+      <p>Condição especial negociada para alunos e parceiros da rede GEOF.<br><strong>Garantia incondicional de 30 dias</strong> — cancele sem custo até o dia 30.</p>
+    </div>
+
+    <!-- ANCORAGEM DE PREÇO -->
+    <div class="price-anchor">
+      <p>
+        Uma secretária em tempo integral custa <span class="strike">R$ 4.500/mês</span> com encargos.<br>
+        O Saúde AI faz o trabalho de <strong>4 funcionários</strong> a partir de <strong>R$ 449,50/mês nos 3 primeiros meses</strong>.
+      </p>
+    </div>
+
+    <div class="pricing-grid">
+      <!-- PLANO 1: ESSENCIAL -->
+      <div class="price-card">
+        <div class="price-name">Essencial</div>
+        <div class="price-desc">Para quem quer gestão inteligente</div>
+        <div class="price-original">R$ 299/mês</div>
+        <div class="price-value">R$ 149,50<span class="price-period">/mês</span> <span class="price-discount-badge">-50%</span></div>
+        <div class="price-equiv">nos 3 primeiros meses · depois R$ 299/mês</div>
+        <div class="price-annual-info">
+          <strong>Total anual: R$ 3.139,50</strong> (economia de R$ 448,50)
+        </div>
+        <hr class="price-divider">
+        <ul class="price-features">
+          <li>ERP completo (agenda, financeiro, estoque)</li>
+          <li>CRM com pipeline visual</li>
+          <li>IAs integradas ao sistema</li>
+          <li>Dashboards e relatórios</li>
+          <li>Odontograma + Prontuário</li>
+          <li>Nota fiscal integrada</li>
+          <li>Contratos digitais</li>
+          <li class="disabled">WhatsApp conversacional com IA</li>
+          <li class="disabled">IA de voz humanizada</li>
+        </ul>
+        <!-- ASAAS CHECKOUT: Substituir URL pelo link de pagamento real do Asaas -->
+        <a href="ASAAS_CHECKOUT_ESSENCIAL_ANUAL" class="price-btn" target="_blank">Contratar plano anual →</a>
+        <div class="checkout-divider">ou</div>
+        <a href="https://wa.me/5548999203732?text=Ol%C3%A1!%20Sou%20do%20Grupo%20GEOF%20e%20quero%20contratar%20o%20plano%20Essencial%20Anual%20do%20Sa%C3%BAde%20AI" class="btn-checkout" target="_blank">💬 Falar com consultor</a>
+      </div>
+
+      <!-- PLANO 2: PROFISSIONAL -->
+      <div class="price-card featured">
+        <div class="price-popular">⚡ Mais escolhido</div>
+        <div class="price-name">Profissional</div>
+        <div class="price-desc">Para quem quer automatizar o atendimento</div>
+        <div class="price-original">R$ 899/mês</div>
+        <div class="price-value">R$ 449,50<span class="price-period">/mês</span> <span class="price-discount-badge">-50%</span></div>
+        <div class="price-equiv">nos 3 primeiros meses · depois R$ 899/mês</div>
+        <div class="price-annual-info">
+          <strong>Total anual: R$ 9.439,50</strong> (economia de R$ 1.348,50)
+        </div>
+        <hr class="price-divider">
+        <ul class="price-features">
+          <li>Tudo do Essencial</li>
+          <li>WhatsApp conversacional com IA</li>
+          <li>Agente de Agendamento 24/7</li>
+          <li>Agente SDR (qualificação de leads)</li>
+          <li>Agente de Cobrança automatizada</li>
+          <li>Antes/Depois com IA (estética)</li>
+          <li>Integração Meta Ads + Instagram</li>
+          <li>Disparo em massa segmentado</li>
+          <li class="disabled">IA de voz humanizada</li>
+        </ul>
+        <!-- ASAAS CHECKOUT: Substituir URL pelo link de pagamento real do Asaas -->
+        <a href="ASAAS_CHECKOUT_PROFISSIONAL_ANUAL" class="price-btn" target="_blank">Contratar plano anual →</a>
+        <div class="checkout-divider">ou</div>
+        <a href="https://wa.me/5548999203732?text=Ol%C3%A1!%20Sou%20do%20Grupo%20GEOF%20e%20quero%20contratar%20o%20plano%20Profissional%20Anual%20do%20Sa%C3%BAde%20AI" class="btn-checkout" target="_blank">💬 Falar com consultor</a>
+      </div>
+
+      <!-- PLANO 3: PREMIUM -->
+      <div class="price-card">
+        <div class="price-name">Premium</div>
+        <div class="price-desc">Para quem quer a clínica autônoma</div>
+        <div class="price-original">R$ 1.499/mês</div>
+        <div class="price-value">R$ 749,50<span class="price-period">/mês</span> <span class="price-discount-badge">-50%</span></div>
+        <div class="price-equiv">nos 3 primeiros meses · depois R$ 1.499/mês</div>
+        <div class="price-annual-info">
+          <strong>Total anual: R$ 15.739,50</strong> (economia de R$ 2.248,50)
+        </div>
+        <hr class="price-divider">
+        <ul class="price-features">
+          <li>Tudo do Profissional</li>
+          <li>IA de voz humanizada (ativa + passiva)</li>
+          <li>Prospecção por voz automatizada</li>
+          <li>Atendimento telefônico com IA</li>
+          <li>Implantação assistida (30 dias)</li>
+          <li>Suporte prioritário</li>
+          <li>Gestor de sucesso dedicado</li>
+          <li>Personalização de prompts</li>
+          <li>Treinamento da equipe</li>
+        </ul>
+        <!-- ASAAS CHECKOUT: Substituir URL pelo link de pagamento real do Asaas -->
+        <a href="ASAAS_CHECKOUT_PREMIUM_ANUAL" class="price-btn" target="_blank">Contratar plano anual →</a>
+        <div class="checkout-divider">ou</div>
+        <a href="https://wa.me/5548999203732?text=Ol%C3%A1!%20Sou%20do%20Grupo%20GEOF%20e%20quero%20contratar%20o%20plano%20Premium%20Anual%20do%20Sa%C3%BAde%20AI" class="btn-checkout" target="_blank">💬 Falar com consultor</a>
+      </div>
+    </div>
+
+    <!-- GARANTIA -->
+    <div class="price-guarantee">
+      🛡️ Garantia incondicional de 30 dias — cancele sem custo e receba reembolso integral. Sem perguntas.
+    </div>
+    <div class="price-terms">
+      Plano anual com fidelidade de 12 meses. Pagamento via Asaas (boleto, PIX ou cartão em até 12x).<br>
+      Após o período de garantia (31° dia), o contrato anual é mantido até o término.
+    </div>
+  </div>
+</section>
+
+<!-- LEAD CAPTURE ALTERNATIVO -->
+<section class="lead-capture" id="diagnostico">
+  <div class="container">
+    <div class="lead-box">
+      <h2>Não está pronto ainda? Sem problema.</h2>
+      <p>Receba um diagnóstico gratuito da operação da sua clínica e descubra quanto você pode economizar com IA.</p>
+      <div class="lead-form">
+        <input type="text" placeholder="Seu nome" required>
+        <input type="tel" placeholder="WhatsApp (com DDD)" required>
+        <input type="text" placeholder="Nome da clínica" class="full-width">
+        <select class="full-width">
+          <option value="">Quantas cadeiras?</option>
+          <option value="1-2">1 a 2 cadeiras</option>
+          <option value="3-5">3 a 5 cadeiras</option>
+          <option value="6-10">6 a 10 cadeiras</option>
+          <option value="10+">Mais de 10 cadeiras</option>
+        </select>
+        <button class="lead-submit" type="button" onclick="window.open('https://wa.me/5548999203732?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20do%20Grupo%20GEOF%20e%20quero%20o%20diagn%C3%B3stico%20gratuito%20da%20minha%20cl%C3%ADnica', '_blank')">Quero meu diagnóstico gratuito →</button>
+        <p class="lead-micro">🔒 Seus dados estão seguros. Não enviamos spam.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="container">
+    <div class="section-label">Perguntas frequentes</div>
+    <h2 class="section-title">Tire suas dúvidas</h2>
+    <div class="faq-list">
+      <div class="faq-item open">
+        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+          A IA realmente funciona bem para odontologia?
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-a">Sim. Nossa IA foi treinada especificamente para o contexto odontológico. Ela conhece procedimentos, sabe diferenciar urgências de eletivos, entende termos técnicos e se adapta ao perfil de cada clínica. Além disso, cada clínica personaliza os prompts para sua realidade específica (especialidades, profissionais, horários, preços).</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+          Preciso trocar meu sistema atual?
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-a">Você tem duas opções: usar o Saúde AI como seu sistema completo (ERP + CRM + IA) ou integrar apenas nossos módulos de IA ao sistema que você já usa. Temos API aberta e webhooks para integração com a maioria dos sistemas do mercado.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+          Quanto tempo leva para implantar?
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-a">O sistema de gestão fica pronto em 24-48h. A IA conversacional precisa de até 30 dias de ajuste fino para sua clínica específica, pois é personalizada com seus profissionais, procedimentos, preços e regras de atendimento. Durante esse período, você já usa o sistema normalmente.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+          E se eu já uso Simples Dental, Clinicorp ou outro?
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-a">Nosso diferencial é justamente o que esses sistemas não oferecem: IA conversacional nativa, agentes autônomos e atendimento 24/7. Você pode migrar gradualmente ou usar nossos módulos de IA como complemento. A maioria dos nossos clientes percebe rapidamente que ter tudo integrado é muito mais eficiente.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+          E se eu tiver contrato ativo com outro sistema?
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-a">Sem problema. Você pode começar usando apenas nossos módulos de IA (WhatsApp, voz, SDR, cobrança) em paralelo ao seu sistema atual. Quando o contrato acabar, a migração para o ERP completo é gratuita e acompanhada. Nós cuidamos da transição dos dados.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+          A IA pode cometer erros no atendimento?
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-a">Temos múltiplas camadas de segurança. A IA não responde sobre procedimentos clínicos complexos — nesses casos, transfere para um humano. Você define as regras do que ela pode e não pode fazer. Além disso, temos um sistema de sugestões onde o gestor analisa conversas e sugere melhorias continuamente.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+          Vocês migram meus dados do sistema anterior?
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-a">Sim! A migração de dados é incluída em todos os planos. Nossa equipe técnica cuida da importação de pacientes, agenda, financeiro e prontuários. O processo é seguro e geralmente leva de 3 a 7 dias úteis, sem interrupção do seu atendimento.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+          Por que só plano anual? Não tem mensal?
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-a">O Saúde AI é um ecossistema de transformação, não uma ferramenta avulsa. A implantação da IA, personalização dos prompts e treinamento do sistema para sua clínica levam de 30 a 90 dias para atingir performance máxima. O plano anual garante que você veja o resultado completo — e com 50% de desconto nos 3 primeiros meses, o risco é mínimo. Além disso, você tem garantia de 30 dias: se não gostar, cancela e recebe reembolso total.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+          Como funciona a garantia de 30 dias?
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-a">Nos primeiros 30 dias você pode cancelar por qualquer motivo e recebe reembolso integral, sem perguntas. É risco zero para você. A partir do 31° dia, o contrato anual fica ativo até o término dos 12 meses. Essa garantia existe para que você entre com total segurança.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+          Quais são as condições especiais para o Grupo GEOF?
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-a">Alunos e parceiros da rede GEOF têm 50% de desconto nos 3 primeiros meses de qualquer plano, implantação prioritária e suporte dedicado. Essa condição é exclusiva e negociada diretamente com a diretoria — não está disponível no site público.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+          Quais formas de pagamento são aceitas?
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-a">Aceitamos PIX, boleto bancário e cartão de crédito em até 12x. O pagamento é processado pelo Asaas, plataforma líder em cobranças no Brasil, com total segurança. Você pode parcelar o plano anual no cartão para diluir o investimento.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta" id="contato">
+  <div class="container">
+    <h2>Sua clínica merece operar no século XXI</h2>
+    <p>Agende uma demonstração gratuita e veja na prática como o Saúde AI pode transformar seus resultados em 30 dias.</p>
+    <a href="https://wa.me/5548999203732?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20do%20Grupo%20GEOF%20e%20quero%20agendar%20uma%20demonstra%C3%A7%C3%A3o%20do%20Sa%C3%BAde%20AI" class="btn-primary" target="_blank">
+      Agendar demonstração gratuita →
+    </a>
+    <div class="final-guarantee">Sem compromisso · Sem cartão de crédito · Demonstração 100% gratuita</div>
+    <div class="final-trust">
+      <span class="final-trust-item">🔒 Dados criptografados</span>
+      <span class="final-trust-item">🇧🇷 LGPD compliant</span>
+      <span class="final-trust-item">☁️ Servidores no Brasil</span>
+      <span class="final-trust-item">📞 Suporte humano</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <p style="margin-bottom: 6px;">
+      <a href="#">Saúde AI</a> — Inteligência Artificial para Clínicas Odontológicas
+    </p>
+    <p>"Atenda melhor, cresça mais, encante sempre"</p>
+    <p style="margin-top: 12px;">Todos os direitos reservados © 2026</p>
+  </div>
+</footer>
+
+<!-- MOBILE STICKY CTA -->
+<div class="mobile-sticky-cta">
+  <a href="https://wa.me/5548999203732?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20do%20Grupo%20GEOF%20e%20quero%20conhecer%20o%20Sa%C3%BAde%20AI" target="_blank">
+    💬 Agendar demonstração gratuita
+  </a>
+  <div class="sticky-micro">Sem compromisso · Resposta em minutos</div>
+</div>
+
+</body>
+</html>
